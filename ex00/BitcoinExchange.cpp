@@ -7,40 +7,75 @@ BitcoinExchange::BitcoinExchange() {
 
 void checkDay(std::string date, size_t second_dash)
 {
-	// std::string day = date.substr(second_dash, )
+	std::string day = date.substr(second_dash + 1, date.size() - (second_dash + 1));
+	const char *str = day.c_str();
+	std::cout << "day: " << day << std::endl;
+	if (str[0] != '0' && str[0] != '1' && str[0] != '2' && str[0] != '3')
+	{
+		std::cerr << "*day* first character is incorrect" << std::endl;
+		return ;
+	}
+	if (str[0] == '0')
+	{
+		if (str[1] < '1' && str[1] > '9')
+		{
+			std::cerr << "*day* second character is incorrect" << std::endl;
+			return ;
+		}
+	}
+	else if (str[0] == '1' || str[0] == '2')
+	{
+		if (str[1] < '0'  && str[1] > '9')
+		{
+			std::cerr << "*day* second character is incorrect" << std::endl;
+			return ;
+		}
+	}
+	else
+	{
+		if (str[1] != '0' && str[1] != '1')
+		{
+			std::cerr << "*day* second character is incorrect" << std::endl;
+			return ;
+		}
+	}
 }
 
 void checkMonth(std::string date, size_t first_dash)
 {
 	size_t end = date.find('-', first_dash + 1) - 1;
-	std::string month = date.substr(first_dash, end);
+	std::string month = date.substr(first_dash + 1, end);
 	const char *str = month.c_str();
-	if (str[0] != '0')
+	std::cout << "month: " << month << std::endl;
+	if (str[0] != '0' && str[0] != '1')
 	{
 		std::cerr << "*month* first character is incorrect" << std::endl;
+		return ;
+	}
+	if (str[0] == '0')
+	{
 		if (str[1] < '1' && str[1] > '9')
 		{
 			std::cerr << "*month* second character is incorrect" << std::endl;
 			return ;
 		}
-		return ;
-	}	
-	if (str[0] != '1')
+	}
+	else
 	{
-		std::cerr << "*month* first character is incorrect" << std::endl;
 		if (str[1] < '0' && str[1] > '2')
 		{
 			std::cerr << "*month* second character is incorrect" << std::endl;
 			return ;
 		}
-		return ;
 	}
+	checkDay(date, end + 1);
 }
 
 void checkYear(std::string date) {
 	size_t end = date.find('-') - 1;
 	std::string year = date.substr(0, end);
 	const char *str = year.c_str();
+	std::cout << "year: " << year << std::endl;
 	if (str[0] != '2')
 	{
 		std::cerr << "*year* first character is incorrect" << std::endl;
@@ -61,11 +96,12 @@ void checkYear(std::string date) {
 		std::cerr << "*year* fourth character is incorrect" << std::endl;
 		return ;
 	}
+	checkMonth(date, end + 1);
 }
 
 void BitcoinExchange::parseCSVLine(std::string line) {
 	std::string date = line.substr(0, line.find(',') - 1);
-	date.substr(0, date.find('-') - 1);
+	checkYear(date);
 	double rate = strtod(line.substr(line.find(',') + 1).c_str(), NULL);
 	if (rate == std::numeric_limits<double>::infinity() 
 	|| rate == -std::numeric_limits<double>::infinity()
