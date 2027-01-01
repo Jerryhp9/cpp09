@@ -5,10 +5,42 @@ BitcoinExchange::BitcoinExchange() {
 	std::cout << "Default constructor" << std::endl;
 }
 
-void checkDate(std::string date) {
-	size_t dash = date.find('-') - 1;
-	std::string year = date.substr(0, dash);
-	const char *str =year.c_str();
+void checkDay(std::string date, size_t second_dash)
+{
+	// std::string day = date.substr(second_dash, )
+}
+
+void checkMonth(std::string date, size_t first_dash)
+{
+	size_t end = date.find('-', first_dash + 1) - 1;
+	std::string month = date.substr(first_dash, end);
+	const char *str = month.c_str();
+	if (str[0] != '0')
+	{
+		std::cerr << "*month* first character is incorrect" << std::endl;
+		if (str[1] < '1' && str[1] > '9')
+		{
+			std::cerr << "*month* second character is incorrect" << std::endl;
+			return ;
+		}
+		return ;
+	}	
+	if (str[0] != '1')
+	{
+		std::cerr << "*month* first character is incorrect" << std::endl;
+		if (str[1] < '0' && str[1] > '2')
+		{
+			std::cerr << "*month* second character is incorrect" << std::endl;
+			return ;
+		}
+		return ;
+	}
+}
+
+void checkYear(std::string date) {
+	size_t end = date.find('-') - 1;
+	std::string year = date.substr(0, end);
+	const char *str = year.c_str();
 	if (str[0] != '2')
 	{
 		std::cerr << "*year* first character is incorrect" << std::endl;
